@@ -1,0 +1,86 @@
+---
+import { LINKS } from '../data/links';
+import { PROFILE } from '../data/profile';
+
+const card = PROFILE.abilityCard;
+---
+
+<div
+  id="holoModal"
+  class="holo"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="holoCardName"
+  aria-hidden="true"
+>
+  <button type="button" id="holoClose" class="holo__x" aria-label="Close ability card">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    </svg>
+    <span>Close</span>
+  </button>
+
+  <div class="holo__wrap">
+    <div
+      id="holoCard"
+      class="hc"
+      tabindex="0"
+      role="button"
+      aria-label="Interactive 3D ability card — click or press Enter to flip"
+    >
+      <div class="hc__face hc__face--front">
+        <div class="hc__foil" aria-hidden="true"></div>
+        <div class="hc__sheen" aria-hidden="true"></div>
+
+        <div class="hc__top">
+          <span class="hc__edition">{card.edition}</span>
+          <span class="hc__lvl">{card.levelBadge}</span>
+        </div>
+
+        <div class="hc__hero">
+          <span class="hc__handle">@{PROFILE.handle}</span>
+          <h2 id="holoCardName" class="hc__name">{card.cardTitle}</h2>
+          <p class="hc__role">{card.cardRole}</p>
+        </div>
+
+        <div class="hc__stats">
+          {
+            card.stats.map((stat) => (
+              <div class="hc__stat">
+                <small>{stat.label}</small>
+                <strong>{stat.value}</strong>
+                {stat.note && <span>{stat.note}</span>}
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="hc__tags">
+          {card.skills.map((skill) => <span>{skill}</span>)}
+        </div>
+      </div>
+
+      <div class="hc__face hc__face--back">
+        <div class="hc__foil" aria-hidden="true"></div>
+        <div class="hc__sheen" aria-hidden="true"></div>
+
+        <div class="hc__top">
+          <span class="hc__edition">PROFILE SPEC · {PROFILE.handle}</span>
+          <span class="hc__lvl">IST · INDIA</span>
+        </div>
+
+        <div class="hc__back-body">
+          <p>{card.backSummary}</p>
+          <div class="hc__back-quote">{card.backHighlight}</div>
+        </div>
+
+        <div class="hc__top" style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 0.75rem;">
+          <span class="hc__edition">{LINKS.email}</span>
+          <span class="hc__edition">dsa.geekonix.in</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="holo__hint">{card.flipHint}</p>
+  </div>
+</div>

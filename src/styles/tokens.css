@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Design Tokens — Warm-Stone Editorial System (Light Default + Dark Mode)
+   Edit values here to restyle colors, radii, typography, or 3D hover knobs.
+   ========================================================================== */
+
+:root {
+  /* Core Surface, Ink & Accent Tokens */
+  --background: #E8E4E0;
+  --foreground: #1A1818;
+  --ink: #1A1818;
+  --fg-rgb: 26, 24, 24;
+  --muted: #857878;
+  --subtle: #B5A8A8;
+  --line: #D5CDCA;
+  --surface: #DED8D4;
+  --surface-2: #D3CBC8;
+  --panel: #F0ECE9;
+  --field: rgba(196, 176, 176, 0.12);
+  --scrim: rgba(var(--fg-rgb), 0.3);
+  --accent: #6B5C5C;
+  --accent-from: #C4B0B0;
+  --accent-to: #6B5C5C;
+
+  /* Hero & Button Tokens */
+  --hero-from: #EEEAE6;
+  --hero-mid: #E8E4E0;
+  --hero-to: #D8CDCA;
+  --vig: rgba(240, 236, 232, 0.35);
+  --chip-bg: rgba(242, 238, 235, 0.5);
+  --chip-bg-h: rgba(242, 238, 235, 0.85);
+  --chip-line: rgba(196, 176, 176, 0.45);
+  --btn-bg: #1A1818;
+  --btn-fg: #E8E4E0;
+  --btn-badge-bg: #E8E4E0;
+  --btn-badge-fg: #1A1818;
+  --outline-h: rgba(196, 176, 176, 0.18);
+  --cord-shadow: 0.2;
+
+  /* Architectural & 3D Scene Tokens (Doors, Story & Footer) */
+  --wall: #DAD4CF;
+  --wall-hi: #E4DFDB;
+  --floor: #C2AE98;
+  --floor-2: #A8937E;
+  --casing: #F2EFEC;
+  --base: #EAE6E2;
+  --paint: #1A1818;
+  --lamp: rgba(255, 250, 242, 0.9);
+  --spill: 255, 196, 128;
+  --room-in: #ffdcae;
+  --room-mid: #c98447;
+  --room-out: #22160d;
+  --room: #FBFAF8;
+  --room-sh: rgba(26, 24, 24, 0.1);
+  --rim: rgba(255, 255, 255, 0.95);
+  --lift: rgba(26, 24, 24, 0.3);
+
+  /* Story Paper & Footer */
+  --story-bg: #F4F1EE;
+  --story-paper-1: #FBF9F7;
+  --story-paper-2: #F7F4F1;
+  --story-paper-3: #F3EFEB;
+  --story-stripe: rgba(26, 24, 24, 0.024);
+  --mono-date: #5C4242;
+  --footer-bg: #1A1818;
+  --tt-bg: #1A1818;
+  --tt-fg: #E8E4E0;
+  --tt-ring: 232, 228, 224;
+
+  /* Semantic Status & Metallic Brass */
+  --status-live: #8FBF7A;
+  --status-now: #7FB069;
+  --error: #B3412F;
+  --brass-1: #EFDFB2;
+  --brass-2: #E3CC92;
+  --brass-3: #C9A866;
+  --brass-4: #A98747;
+  --brass-bevel: #583E16;
+  --brass-text: #2B2112;
+
+  /* Layout, Radius & Typography Tokens */
+  --container-shell: 88rem;
+  --gut-lg: 5.5rem;
+  --bar-h: 3.5rem;
+  --text-watermark: 13rem;
+  --radius-pill: 9999px;
+  --radius-card: 2rem;
+  --radius-card-sm: 1.25rem;
+  --radius-control: 0.875rem;
+  --font: 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Interactive PC Hover & 3D Knobs */
+  --door-hover-tilt: -6deg;
+  --door-handle-hover: -12deg;
+  --door-handle-press: -32deg;
+  --door-sibling-dim: 0.14;
+  --card-tilt-max: 14deg;
+}
+
+html[data-mode="dark"] {
+  --background: #1A1818;
+  --foreground: #E8E4E0;
+  --fg-rgb: 232, 228, 224;
+  --line: rgba(196, 176, 176, 0.16);
+  --surface: #252121;
+  --surface-2: #302A2A;
+  --panel: #221F1F;
+  --field: rgba(196, 176, 176, 0.06);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --hero-from: #2A2525;
+  --hero-mid: #1F1C1C;
+  --hero-to: #141212;
+  --vig: rgba(0, 0, 0, 0.22);
+  --chip-bg: rgba(196, 176, 176, 0.06);
+  --chip-bg-h: rgba(196, 176, 176, 0.12);
+  --chip-line: rgba(196, 176, 176, 0.16);
+  --btn-bg: #E8E4E0;
+  --btn-fg: #1A1818;
+  --btn-badge-bg: #1A1818;
+  --btn-badge-fg: #E8E4E0;
+  --outline-h: rgba(196, 176, 176, 0.08);
+  --cord-shadow: 0.55;
+
+  --wall: #1F1C1C;
+  --wall-hi: #262222;
+  --floor: #2B221C;
+  --floor-2: #1A1410;
+  --casing: #3A3434;
+  --base: #2F2A2A;
+  --paint: #E8E4E0;
+  --lamp: rgba(232, 214, 210, 0.06);
+  --room: #050505;
+  --room-sh: rgba(0, 0, 0, 0.85);
+  --rim: rgba(214, 196, 196, 0.22);
+  --lift: rgba(0, 0, 0, 0.7);
+
+  --story-bg: #171515;
+  --story-paper-1: #1E1B1B;
+  --story-paper-2: #191717;
+  --story-paper-3: #151313;
+  --story-stripe: rgba(232, 228, 224, 0.025);
+  --mono-date: #D9C6C6;
+  --footer-bg: #0F0E0E;
+  --tt-bg: #E8E4E0;
+  --tt-fg: #1A1818;
+  --tt-ring: 26, 24, 24;
+  --error: #F08A78;
+}

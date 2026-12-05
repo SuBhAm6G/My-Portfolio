@@ -1,0 +1,159 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROFILE } from '../data/profile';
+
+const ringCount = 12;
+const initialRole = PROFILE.notebookRoles[0];
+const totalRoles = String(PROFILE.notebookRoles.length).padStart(2, '0');
+
+const publicRelative = PROFILE.portrait.imagePath.replace(/^\/+/, '');
+const hasPortraitFile = fs.existsSync(path.join(process.cwd(), 'public', publicRelative));
+---
+
+<section id="home" class="hero" aria-labelledby="heroHeading">
+  <div class="hero__stage">
+    <div class="shell hero__content">
+      <div class="hero__copy">
+        <p class="eyebrow rv">{PROFILE.eyebrow}</p>
+
+        <h1 class="h1" id="heroHeading">
+          <span class="line line--1"><span>{PROFILE.heroLine1}</span></span>
+          <span class="line line--2">
+            <span class="soft">{PROFILE.heroLine2Prefix}</span>
+          </span>
+          <span
+            class="cal"
+            id="cal"
+            data-roles={JSON.stringify(PROFILE.notebookRoles)}
+            aria-label={`Roles: ${PROFILE.notebookRoles.join(', ')}`}
+          >
+            <span class="cal__body">
+              <span class="cal__stand" aria-hidden="true"></span>
+              <span class="cal__rings" aria-hidden="true">
+                {Array.from({ length: ringCount }).map(() => <i></i>)}
+              </span>
+
+              <span class="cal__page" id="calBase">
+                <span class="cal__holes" aria-hidden="true">
+                  {Array.from({ length: ringCount }).map(() => <i></i>)}
+                </span>
+                <span class="cal__text" id="calBaseText">{initialRole}</span>
+                <span class="cal__no" id="calBaseNo">01 / {totalRoles}</span>
+              </span>
+
+              <span class="cal__leaf" id="calLeaf" aria-hidden="true">
+                <span class="cal__face" id="calFace">
+                  <span class="cal__holes">
+                    {Array.from({ length: ringCount }).map(() => <i></i>)}
+                  </span>
+                  <span class="cal__text" id="calFaceText">{initialRole}</span>
+                  <span class="cal__no" id="calFaceNo">01 / {totalRoles}</span>
+                  <span class="cal__shade" id="calFaceShade"></span>
+                </span>
+                <span class="cal__rear" id="calRear">
+                  <span class="cal__shade" id="calRearShade"></span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </h1>
+
+        <div class="hero__ctas rv">
+          <button type="button" class="pill pill--dark pill--arrow magnetic" data-open-contact>
+            <span class="pill__in">
+              <span>{PROFILE.primaryCtaLabel}</span>
+              <span class="pill__badge" aria-hidden="true">
+                <svg class="pill__arrow pill__arrow--out" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <svg class="pill__arrow pill__arrow--in" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </span>
+          </button>
+
+          <a href="#works" class="pill pill--outline magnetic">
+            <span class="pill__in">{PROFILE.secondaryCtaLabel}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fig__frame">
+        {
+          hasPortraitFile ? (
+            <img
+              id="heroPortraitImg"
+              class="fig__img"
+              src={PROFILE.portrait.imagePath}
+              alt={PROFILE.portrait.alt}
+              width="801"
+              height="1033"
+              loading="eager"
+              decoding="async"
+            />
+          ) : (
+            <div id="heroPortraitPlaceholder" class="fig__placeholder" aria-hidden="true">
+              <span class="fig__caption">{PROFILE.portrait.caption}</span>
+              <span class="fig__monogram">{PROFILE.portrait.monogram}</span>
+              <svg
+                class="fig__silhouette"
+                viewBox="0 0 400 480"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="suitGrad" x1="200" y1="90" x2="200" y2="480" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.98" />
+                  </linearGradient>
+                  <linearGradient id="headGrad" x1="200" y1="54" x2="200" y2="230" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.48" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.22" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="200" cy="146" rx="56" ry="70" fill="url(#headGrad)" />
+                <path
+                  d="M174 206 C174 232 226 232 226 206 L236 244 L164 244 Z"
+                  fill="currentColor"
+                  fill-opacity="0.28"
+                />
+                <path
+                  d="M52 480 C56 346 98 268 160 250 L200 318 L240 250 C302 268 344 346 348 480 Z"
+                  fill="url(#suitGrad)"
+                />
+                <path
+                  d="M160 250 L200 342 L240 250 L224 244 L200 302 L176 244 Z"
+                  fill="currentColor"
+                  fill-opacity="0.16"
+                />
+              </svg>
+            </div>
+          )
+        }
+
+        <button type="button" id="holoOpen" class="fig__card magnetic">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2.5" y="1.5" width="11" height="13" rx="2" stroke="currentColor" stroke-width="1.4" />
+            <path d="M5.5 5.5h5M5.5 8.5h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span>{PROFILE.abilityCard.triggerLabel}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__bar">
+    <div class="shell hero__bar-in">
+      <span>{PROFILE.locationLabel}</span>
+      <span class="mid">{PROFILE.heroBarMid}</span>
+      <a href="#works" class="scroll">
+        <span>{PROFILE.heroBarScroll}</span>
+        <i aria-hidden="true">↓</i>
+      </a>
+    </div>
+  </div>
+</section>

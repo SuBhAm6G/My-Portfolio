@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import PullCord from '../components/PullCord.astro';
+import Hero from '../components/Hero.astro';
+import DoorsSection from '../components/DoorsSection.astro';
+import StorySection from '../components/StorySection.astro';
+import Footer from '../components/Footer.astro';
+import ProjectDrawer from '../components/ProjectDrawer.astro';
+import AbilityCardModal from '../components/AbilityCardModal.astro';
+import ContactModal from '../components/ContactModal.astro';
+import ToTopFab from '../components/ToTopFab.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<BaseLayout title={PROFILE.siteTitle} description={PROFILE.siteDescription}>
+  <Header />
+  <PullCord />
+
+  <main id="main">
+    <Hero />
+    <DoorsSection />
+    <StorySection />
+  </main>
+
+  <Footer />
+  <ToTopFab />
+
+  <ProjectDrawer />
+  <AbilityCardModal />
+  <ContactModal />
+
+  <script>
+    import { initThemeCord } from '../scripts/theme-cord';
+    import { initClock } from '../scripts/clock';
+    import { initNotebook } from '../scripts/notebook';
+    import { initDoors } from '../scripts/doors';
+    import { initStory } from '../scripts/story';
+    import { initModalsAndChrome } from '../scripts/modals';
+    import { initHoverPC } from '../scripts/hover-pc';
+
+    requestAnimationFrame(() => {
+      document.body.classList.add('ready');
+    });
+
+    initThemeCord();
+    initClock();
+    initNotebook();
+    initDoors();
+    initStory();
+    initModalsAndChrome();
+    initHoverPC();
+  </script>
+</BaseLayout>

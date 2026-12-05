@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Motion System — Signature Curves, Compositor-Only Keyframes & View Transitions
+   ========================================================================== */
+
+:root {
+  --e-line: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --e-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --e-wipe: cubic-bezier(0.65, 0, 0.25, 1);
+  --e-digit: cubic-bezier(0.65, 0, 0.2, 1);
+  --e-flip: cubic-bezier(0.5, 0.05, 0.2, 1);
+  --e-handle: cubic-bezier(0.3, 0.7, 0.4, 1);
+
+  --notebook-flip-ms: 1250;
+  --notebook-hold-ms: 2800;
+}
+
+@keyframes clIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambDrift {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.06);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes liIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Composited pulse ring (transform + opacity only, zero box-shadow animation) */
+@keyframes sfPulseRing {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* View Transitions API for Pull-Cord Theme Inversion */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(cal),
+::view-transition-old(cord) {
+  display: none;
+}
+
+/* Pause ambient animations when section is off-screen or tab is hidden */
+[data-paused="true"] .sf__eye i::after,
+[data-paused="true"] .hero__bar .scroll i {
+  animation-play-state: paused;
+}
+
+/* Reduced-Motion Accessibility Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ch {
+    opacity: 1 !important;
+  }
+
+  .story__bg {
+    display: none !important;
+  }
+
+  .line > span,
+  .rv,
+  .fig,
+  .hero__bar,
+  .doors .paint,
+  .unit {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

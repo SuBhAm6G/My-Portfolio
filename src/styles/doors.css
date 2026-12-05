@@ -1,0 +1,698 @@
+/* ==========================================================================
+   Work Showcase — Architectural Arched Doors & Project Drawer
+   Uses container inline units (cqi) for resolution-independent bevels & hardware.
+   ========================================================================== */
+
+.doors {
+  position: relative;
+  margin-top: -2rem;
+  padding-top: 7.25rem;
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.05) 0%,
+      rgba(0, 0, 0, 0) 22%,
+      rgba(0, 0, 0, 0) 78%,
+      rgba(0, 0, 0, 0.07) 100%
+    ),
+    linear-gradient(var(--wall-hi) 0%, var(--wall) 55%);
+  z-index: 1;
+  overflow-x: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 850px;
+}
+
+.doors__wall {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.paint {
+  margin: 0 0 2.5rem;
+  padding: 0.08em 0 0.14em;
+  text-align: center;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--paint);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.5s var(--e-wipe) 0.1s;
+}
+@media (min-width: 640px) {
+  .paint {
+    font-size: 4rem;
+    margin-bottom: 3rem;
+  }
+}
+@media (min-width: 1024px) {
+  .paint {
+    font-size: 4.75rem;
+    margin-bottom: 3.5rem;
+  }
+}
+.doors.in .paint {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Doors Grid (Desktop) & Horizontal Snap Carousel (Mobile <= 639.98px) */
+.doors__row {
+  --gap: 1.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--door-cols, 4), minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: end;
+}
+@media (min-width: 1024px) {
+  .doors__row {
+    --gap: 3rem;
+  }
+}
+
+.unit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 2.25;
+  container-type: inline-size;
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.9s var(--e-soft) calc(var(--i, 0) * 110ms + 0.35s),
+    transform 0.9s var(--e-soft) calc(var(--i, 0) * 110ms + 0.35s);
+}
+.doors.in .unit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Overhead wall sconce & warm tungsten spill */
+.unit::before {
+  content: '';
+  position: absolute;
+  top: -18cqi;
+  left: 50%;
+  width: 140cqi;
+  height: 110cqi;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 55% 48% at 50% 22%,
+    rgba(var(--spill), 0.18) 0%,
+    var(--lamp) 28%,
+    transparent 72%
+  );
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.5s var(--e-soft);
+}
+.unit.on::before {
+  opacity: 1;
+}
+
+.doorway {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50cqi 50cqi 0 0;
+  opacity: 1;
+  transition: opacity 0.5s var(--e-soft);
+  perspective: 900px;
+}
+.doorway:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+/* Outer casing trim */
+.casing {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 6.5cqi 6.5cqi 0;
+  border-radius: 50cqi 50cqi 0 0;
+  background: var(--casing);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1.4cqi rgba(26, 24, 24, 0.05),
+    inset 0 0 0 3.2cqi rgba(255, 255, 255, 0.4),
+    inset 0 0 0 4.2cqi rgba(26, 24, 24, 0.08),
+    inset 0 10cqi 18cqi -8cqi rgba(26, 24, 24, 0.22),
+    0 0 0 1px rgba(var(--fg-rgb), 0.14),
+    0 24px 36px -22px var(--lift);
+  transition: transform 0.5s var(--e-soft);
+}
+
+/* Interior room depth behind door leaf */
+.room {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 43.5cqi 43.5cqi 0 0;
+  background:
+    radial-gradient(circle at 50% 42%, var(--room-in) 0%, var(--room-mid) 36%, var(--room-out) 100%);
+  box-shadow: inset 0 4cqi 12cqi var(--room-sh);
+  overflow: hidden;
+}
+
+/* Door Leaf */
+.door {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 42.5cqi 42.5cqi 0 0;
+  background: linear-gradient(175deg, var(--door) 0%, var(--door-dk) 100%);
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 0.55s var(--e-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset -2cqi 0 6cqi rgba(0, 0, 0, 0.24),
+    2cqi 0 6cqi rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+/* Vertical fluted paneling */
+.door__flute {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.045) 0,
+    rgba(255, 255, 255, 0.045) 1.6cqi,
+    rgba(0, 0, 0, 0.14) 1.6cqi,
+    rgba(0, 0, 0, 0.14) 3.4cqi,
+    transparent 3.4cqi,
+    transparent 6.2cqi
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Brushed brass nameplate */
+.plate {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  width: 74%;
+  padding: 4.5cqi 6cqi;
+  border-radius: 2cqi;
+  background: linear-gradient(
+    135deg,
+    var(--brass-1) 0%,
+    var(--brass-2) 28%,
+    var(--brass-3) 65%,
+    var(--brass-4) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 var(--brass-bevel),
+    0 3cqi 6cqi -2cqi rgba(0, 0, 0, 0.45);
+  color: var(--brass-text);
+  font-size: 5cqi;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.plate::before,
+.plate::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 2.2cqi;
+  height: 2.2cqi;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 35%, #fff5d6, var(--brass-bevel));
+}
+.plate::before {
+  left: 3cqi;
+}
+.plate::after {
+  right: 3cqi;
+}
+
+/* Brass lever handle & keyhole escutcheon */
+.handle {
+  position: absolute;
+  top: 59%;
+  right: 11cqi;
+  width: 14cqi;
+  height: 24cqi;
+  pointer-events: none;
+}
+.handle__rose {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 9.5cqi;
+  height: 9.5cqi;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--brass-1), var(--brass-3) 65%, var(--brass-bevel));
+  box-shadow: 0 2cqi 4cqi rgba(0, 0, 0, 0.4);
+}
+.handle__lever {
+  position: absolute;
+  top: 3.1cqi;
+  right: 3.1cqi;
+  width: 23cqi;
+  height: 3.6cqi;
+  border-radius: 2cqi;
+  background: linear-gradient(180deg, var(--brass-1) 0%, var(--brass-3) 62%, var(--brass-4) 100%);
+  box-shadow: 0 2cqi 4cqi rgba(0, 0, 0, 0.35);
+  transform-origin: calc(100% - 1.8cqi) 50%;
+  transform: rotate(0deg);
+  transition: transform 0.25s var(--e-handle);
+}
+.unit.press .handle__lever {
+  transform: rotate(var(--door-handle-press, -32deg));
+  transition-duration: 0.18s;
+}
+.handle__lock {
+  position: absolute;
+  top: 13cqi;
+  right: 2cqi;
+  width: 5.5cqi;
+  height: 9.5cqi;
+  border-radius: 3cqi;
+  background: linear-gradient(160deg, var(--brass-2), var(--brass-4));
+  box-shadow: 0 1.5cqi 3cqi rgba(0, 0, 0, 0.35);
+}
+.handle__lock::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.8cqi;
+  height: 4.5cqi;
+  transform: translate(-50%, -50%);
+  border-radius: 1cqi;
+  background: #1B1510;
+}
+
+/* Floor & baseboard */
+.doors__floor {
+  position: relative;
+  height: 2.25rem;
+  background: linear-gradient(180deg, var(--floor) 0%, var(--floor-2) 100%);
+  border-top: 6px solid var(--base);
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* Skill / Discipline Info Panel (.dinfo) */
+.dinfo {
+  margin-top: 2rem;
+  min-height: 8.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-card-sm);
+  border: 1px solid rgba(var(--fg-rgb), 0.1);
+  background: rgba(var(--fg-rgb), 0.03);
+  transition: opacity 0.45s var(--e-soft), transform 0.45s var(--e-soft);
+}
+@media (min-width: 768px) {
+  .dinfo {
+    grid-template-columns: 1.1fr 1.2fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 2rem;
+  }
+}
+.dinfo__t {
+  margin: 0 0 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mono-date);
+}
+.dinfo__h {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1280px) {
+  .dinfo__h {
+    font-size: 2.25rem;
+  }
+}
+.dinfo__p {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+@media (min-width: 640px) {
+  .dinfo__p {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1.25rem;
+  }
+}
+@media (min-width: 1280px) {
+  .dinfo__p {
+    font-size: 1.0625rem;
+  }
+}
+.dinfo__p li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  animation: liIn 0.5s var(--e-soft) backwards;
+  animation-delay: calc(var(--li, 0) * 50ms);
+}
+.dinfo__chk {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(var(--fg-rgb), 0.1);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.dinfo__chk svg {
+  width: 11px;
+  height: 11px;
+}
+.dinfo__chk path {
+  stroke: var(--foreground);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 0;
+  animation: checkDraw 0.45s var(--e-soft) backwards;
+  animation-delay: calc(var(--li, 0) * 50ms + 80ms);
+}
+
+/* Mobile Horizontal CSS Scroll-Snap Carousel (<= 639.98px) */
+.doors__dots {
+  display: none;
+}
+.doors__mobile-hint {
+  display: none;
+}
+
+@media (max-width: 639.98px) {
+  .doors {
+    padding-top: 5.75rem;
+  }
+  .doors__wall {
+    padding-bottom: 1.25rem;
+  }
+  .doors__row {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 18vw;
+    padding-inline: 18vw;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .doors__row::-webkit-scrollbar {
+    display: none;
+  }
+  .unit {
+    flex: 0 0 64vw;
+    scroll-snap-align: center;
+  }
+  .doors__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .doors__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    min-width: 24px;
+    min-height: 24px;
+    display: grid;
+    place-items: center;
+  }
+  .doors__dot::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgba(var(--fg-rgb), 0.25);
+    transition: width 0.3s var(--e-soft), background 0.3s;
+  }
+  .doors__dot[aria-current="true"]::after {
+    width: 1.4rem;
+    background: var(--foreground);
+  }
+  .doors__mobile-hint {
+    display: block;
+    text-align: center;
+    margin-top: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(var(--fg-rgb), 0.58);
+  }
+}
+
+/* Custom Floating Door Cursor (PC Only) */
+.door-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  pointer-events: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.9);
+  transition: opacity 0.2s var(--e-soft), transform 0.25s var(--e-soft);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 1023.98px), (hover: none), (pointer: coarse) {
+  .door-cursor {
+    display: none !important;
+  }
+}
+.door-cursor.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Project Drawer Modal (.pdrawer)
+   ========================================================================== */
+.pdrawer__panel {
+  max-width: 48rem;
+}
+.pdrawer__head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pdrawer__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pdrawer__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.pcard {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card-sm);
+  background: var(--field);
+  padding: 1.35rem;
+  transition: transform 0.35s var(--e-soft), border-color 0.25s, background 0.25s;
+}
+.pcard__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.pcard__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pcard__tagline {
+  margin: 0.3rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgba(var(--fg-rgb), 0.78);
+}
+.pcard__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pcard__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pcard__badge--live {
+  background: rgba(127, 176, 105, 0.18);
+  color: var(--foreground);
+  border: 1px solid rgba(127, 176, 105, 0.45);
+}
+.pcard__badge--live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-now);
+}
+.pcard__summary {
+  margin: 0.85rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(var(--fg-rgb), 0.82);
+}
+.pcard__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.pcard__metric small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(var(--fg-rgb), 0.55);
+}
+.pcard__metric strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.pcard__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.95rem;
+}
+.pcard__pill {
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.pcard__details {
+  margin-top: 0.95rem;
+}
+.pcard__details summary {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-date);
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.pcard__details summary::-webkit-details-marker {
+  display: none;
+}
+.pcard__highlights {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: rgba(var(--fg-rgb), 0.86);
+}
+.pcard__highlights li {
+  position: relative;
+  padding-left: 1rem;
+}
+.pcard__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 1.5px;
+  background: rgba(var(--fg-rgb), 0.45);
+}
+.pcard__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+}
+.pcard__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: transform 0.3s var(--e-soft), background 0.2s, border-color 0.2s;
+}
+.pcard__btn--primary {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+.pcard__btn--outline {
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.pcard__btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--e-soft);
+}

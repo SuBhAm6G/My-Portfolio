@@ -1,0 +1,100 @@
+---
+import { DOORS } from '../data/doors';
+import { LINKS } from '../data/links';
+import { PROFILE } from '../data/profile';
+---
+
+<div class="sfw">
+  <footer id="contact-footer" class="sf">
+    <div class="sf__in">
+      <p class="sf__eye">
+        <i aria-hidden="true"></i>
+        <span>{PROFILE.footer.availabilityBadge}</span>
+      </p>
+
+      <h2 id="sfTitle" class="sf__h">
+        <span>{PROFILE.footer.headingLine1}</span>
+        <span class="dim">{PROFILE.footer.headingLine2}</span>
+      </h2>
+
+      <p class="sf__p">{PROFILE.footer.description}</p>
+
+      <div class="sf__ctas">
+        <button type="button" class="sf__btn magnetic" data-open-contact>
+          <span>{PROFILE.footer.primaryCtaLabel}</span>
+          <b aria-hidden="true">
+            <svg class="arrow-out" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="arrow-in" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </b>
+        </button>
+
+        <a href="#works" class="sf__ghost">{PROFILE.footer.secondaryCtaLabel}</a>
+      </div>
+
+      <div class="sf__cols">
+        <div>
+          <h3>Work</h3>
+          <div class="sf__work-links">
+            {
+              DOORS.map((door) => (
+                <button type="button" data-open-door={door.id}>
+                  {door.label}
+                </button>
+              ))
+            }
+            <a href={LINKS.dsaTracker} target="_blank" rel="noopener noreferrer">
+              dsa.geekonix.in ↗
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Navigate</h3>
+          <div class="sf__stack">
+            <a href="#home">Home</a>
+            <a href="#works">Doors &amp; Builds</a>
+            <a href="#about">My story</a>
+            <button type="button" data-open-contact>Contact</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>Connect &amp; Status</h3>
+          <div class="sf__status">
+            {PROFILE.footer.statusLines.map((line) => <span>{line}</span>)}
+            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">
+              GitHub (@{LINKS.githubHandle}) ↗
+            </a>
+            <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+            {
+              LINKS.linkedin && (
+                <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              )
+            }
+            {
+              LINKS.resumeUrl && (
+                <a href={LINKS.resumeUrl} target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="sf__bot">
+        <span>{PROFILE.footer.copyright}</span>
+        <div class="sf__bot-links">
+          <button type="button" id="footerCopyEmail" data-email={LINKS.email}>
+            Copy email
+          </button>
+          <button type="button" id="footerTopBtn">Back to top ↑</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="sf__word" aria-hidden="true">{PROFILE.footer.watermark}</p>
+  </footer>
+</div>

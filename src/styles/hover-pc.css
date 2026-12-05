@@ -1,0 +1,108 @@
+/* ==========================================================================
+   PC-Only Hover Choreography (@media (hover: hover) and (pointer: fine))
+   Strictly gated so touchscreens incur zero sticky-hover or heavy pointer math.
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  /* 1. Magnetic Buttons & Dual-Arrow Slide-Through */
+  .pill:hover {
+    transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 2px), 0);
+  }
+  .pill--dark:hover .pill__arrow--out {
+    transform: translate(18px, 0);
+    opacity: 0;
+  }
+  .pill--dark:hover .pill__arrow--in {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+
+  .sf__btn:hover {
+    transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 2px), 0);
+  }
+  .sf__btn:hover .arrow-out {
+    transform: translateX(18px);
+    opacity: 0;
+  }
+  .sf__btn:hover .arrow-in {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .fig__card:hover {
+    transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 3px), 0);
+  }
+
+  /* 2. Arched Doors 3D Hover Choreography */
+  .doors.focus .unit:not(.on) .doorway {
+    opacity: var(--door-sibling-dim, 0.14);
+  }
+  .unit.on .casing {
+    transform: translateY(-2px);
+  }
+  .unit.on .door {
+    transform: rotateY(var(--door-hover-tilt, -6deg));
+  }
+  .unit.on:not(.press) .handle__lever {
+    transform: rotate(var(--door-handle-hover, -12deg));
+  }
+
+  /* 3. Pull-Cord Hover Micro-Tug */
+  .cord__hit:hover {
+    background: radial-gradient(circle, rgba(var(--fg-rgb), 0.08) 0%, transparent 65%);
+  }
+
+  /* 4. Editorial Link Hairlines & Story Dash Elongation */
+  .nav__link::after,
+  .sf__cols a::after,
+  .sf__cols button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.35s var(--e-soft);
+  }
+  .nav__link:hover::after,
+  .sf__cols a:hover::after,
+  .sf__cols button:hover::after {
+    transform: scaleX(1);
+  }
+
+  .ch:hover {
+    opacity: 1;
+  }
+  .ch:hover .ch__b li::before {
+    transform: scaleX(1.6);
+    background: var(--foreground);
+  }
+
+  /* 5. Project Cards & To-Top FAB */
+  .pcard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--fg-rgb), 0.34);
+    background: var(--panel);
+  }
+  .pcard__btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .totop:hover {
+    transform: translateY(-3px);
+  }
+  .totop:hover .ar {
+    transform: translateY(-3px);
+  }
+  .totop:hover .lbl {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  .x-btn:hover {
+    transform: rotate(90deg);
+  }
+}

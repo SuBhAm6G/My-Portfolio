@@ -1,0 +1,82 @@
+---
+import { LINKS, NAV_LINKS } from '../data/links';
+import { PROFILE } from '../data/profile';
+---
+
+<header class="hdr" id="siteHeader">
+  <div class="shell hdr__in">
+    <nav class="nav" aria-label="Primary navigation">
+      {
+        NAV_LINKS.map((item) => (
+          <button
+            type="button"
+            class="nav__link"
+            data-nav-target={item.target}
+            data-nav-type={item.type}
+            data-door-id={item.doorId ?? ''}
+          >
+            <span>{item.label}</span>
+          </button>
+        ))
+      }
+    </nav>
+
+    <div class="hdr__right">
+      <button
+        type="button"
+        class="chip menu-btn"
+        id="menuOpenBtn"
+        aria-expanded="false"
+        aria-controls="mobileNavDrawer"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <div class="chip clock" aria-label={`Current local time in ${PROFILE.locationLabel}`}>
+        <span class="clock__lbl">Local time</span>
+        <span class="clock__time" id="istTime">--:--</span>
+        <span class="clock__sep" aria-hidden="true">·</span>
+        <span class="clock__date" id="istDate">IST</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div
+  class="navm"
+  id="mobileNavDrawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+>
+  <div class="navm__top">
+    <span class="navm__brand">{PROFILE.handle} · {PROFILE.locationLabel}</span>
+    <button type="button" class="close-btn" id="menuCloseBtn">Close</button>
+  </div>
+
+  <nav class="navm__list" aria-label="Mobile sections">
+    {
+      NAV_LINKS.map((item, idx) => (
+        <button
+          type="button"
+          class="navm__item"
+          data-nav-target={item.target}
+          data-nav-type={item.type}
+          data-door-id={item.doorId ?? ''}
+        >
+          <small>{String(idx + 1).padStart(2, '0')}</small>
+          <span>{item.label}</span>
+        </button>
+      ))
+    }
+  </nav>
+
+  <div class="navm__foot">
+    <span>{LINKS.email}</span>
+    <a href={LINKS.dsaTracker} target="_blank" rel="noopener noreferrer">dsa.geekonix.in ↗</a>
+  </div>
+</div>

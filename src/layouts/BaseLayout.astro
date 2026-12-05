@@ -1,0 +1,51 @@
+---
+import '../styles/tokens.css';
+import '../styles/motion.css';
+import '../styles/global.css';
+import '../styles/hero.css';
+import '../styles/doors.css';
+import '../styles/story.css';
+import '../styles/footer.css';
+import '../styles/holo.css';
+import '../styles/hover-pc.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#E8E4E0" />
+    <link
+      rel="preload"
+      href="/fonts/onest-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline>
+      // Restore saved light/dark theme before first paint (default: warm-stone light)
+      (() => {
+        try {
+          const saved = localStorage.getItem('subham-theme');
+          if (saved === 'dark') {
+            document.documentElement.setAttribute('data-mode', 'dark');
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

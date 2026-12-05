@@ -1,0 +1,79 @@
+---
+import { PROFILE } from '../data/profile';
+import { TIMELINE } from '../data/timeline';
+
+const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const initialDigits = PROFILE.story.initialYear.split('').map(Number);
+const totalMilestones = String(TIMELINE.length).padStart(2, '0');
+---
+
+<section id="about" class="story at-start is-now" aria-labelledby="storyTitle">
+  <div class="story__bg" aria-hidden="true">
+    {
+      TIMELINE.map((item, idx) => (
+        <div
+          class={`story__amb${idx === 0 ? ' on' : ''}`}
+          style={`--amb-color: ${item.ambientColor};`}
+          data-amb-index={idx}
+        >
+          <i></i>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="shell story__stage">
+    <div class="story__clock">
+      <div class="story__rw" aria-hidden="true"></div>
+      <p class="eyebrow">{PROFILE.story.eyebrow}</p>
+      <h2 id="storyTitle" class="story__h">{PROFILE.story.heading}</h2>
+
+      <div class="story__yr" id="storyYear" aria-live="polite">
+        {
+          initialDigits.map((digit, colIdx) => (
+            <span class="dg" style={`--di: ${colIdx};`}>
+              <span class="dg__c" style={`--d: ${digit};`}>
+                {digits.map((n) => (
+                  <span>{n}</span>
+                ))}
+              </span>
+            </span>
+          ))
+        }
+      </div>
+
+      <p class="story__when" id="storyWhen">{PROFILE.story.initialWhen}</p>
+
+      <div class="story__meter">
+        <span id="storyCount">01 / {totalMilestones}</span>
+        <span class="story__bar" aria-hidden="true"><b></b></span>
+      </div>
+    </div>
+
+    <div class="story__line">
+      <div class="story__list">
+        <div class="story__dot" aria-hidden="true"></div>
+        {
+          TIMELINE.map((item, idx) => (
+            <article
+              class={`ch${idx === 0 ? ' on' : ''}`}
+              data-ch-index={idx}
+              data-year={item.year}
+              data-when={item.dateRange}
+              data-now={item.isNow ? '1' : '0'}
+            >
+              <p class="ch__date">{item.dateRange}</p>
+              <h3 class="ch__t">{item.title}</h3>
+              <p class="ch__org">{item.org}</p>
+              <ul class="ch__b">
+                {item.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

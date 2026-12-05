@@ -1,0 +1,119 @@
+---
+import { DOORS } from '../data/doors';
+import { PROJECTS } from '../data/projects';
+---
+
+<div
+  id="projectDrawer"
+  class="modal pdrawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="drawerTitle"
+  aria-hidden="true"
+>
+  <div class="modal__panel pdrawer__panel">
+    <div class="mhead">
+      <div>
+        <div class="pdrawer__head-meta">
+          <span class="pdrawer__tag" id="drawerTag">DISCIPLINE</span>
+          <span class="dinfo__t" id="drawerSubtitle" style="margin: 0;">PROJECTS</span>
+        </div>
+        <h2 id="drawerTitle">Featured Builds</h2>
+      </div>
+      <button type="button" class="x-btn" id="drawerClose" aria-label="Close project drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="pdrawer__list" id="drawerBody">
+      {
+        DOORS.map((door) => {
+          const items = PROJECTS.filter((p) => p.doorId === door.id);
+          return (
+            <div class="pdrawer__group" data-door-group={door.id} hidden>
+              <div class="pdrawer__list">
+                {items.map((project) => (
+                  <article class="pcard">
+                    <div class="pcard__top">
+                      <div>
+                        <h3 class="pcard__title">{project.title}</h3>
+                        <p class="pcard__tagline">{project.tagline}</p>
+                      </div>
+                      <div class="pcard__badges">
+                        {project.liveBadge && (
+                          <span class="pcard__badge pcard__badge--live">{project.liveBadge}</span>
+                        )}
+                        <span class="pcard__badge">{project.year}</span>
+                      </div>
+                    </div>
+
+                    <p class="pcard__summary">{project.summary}</p>
+
+                    {project.metrics.length > 0 && (
+                      <div class="pcard__metrics">
+                        {project.metrics.map((m) => (
+                          <div class="pcard__metric">
+                            <small>{m.label}</small>
+                            <strong>{m.value}</strong>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div class="pcard__stack">
+                      {project.stack.map((tech) => (
+                        <span class="pcard__pill">{tech}</span>
+                      ))}
+                    </div>
+
+                    {project.highlights.length > 0 && (
+                      <details class="pcard__details">
+                        <summary>Architecture & impact highlights +</summary>
+                        <ul class="pcard__highlights">
+                          {project.highlights.map((h) => (
+                            <li>{h}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+
+                    <div class="pcard__links">
+                      {project.liveUrl && (
+                        <a
+                          class="pcard__btn pcard__btn--primary"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Open Live App</span>
+                          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </a>
+                      )}
+                      {project.repoUrl && (
+                        <a
+                          class="pcard__btn pcard__btn--outline"
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>View GitHub Repo</span>
+                          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</div>

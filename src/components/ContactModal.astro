@@ -1,0 +1,121 @@
+---
+import { LINKS } from '../data/links';
+import { PROFILE } from '../data/profile';
+---
+
+<div
+  id="contactModal"
+  class="modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="contactModalTitle"
+  aria-hidden="true"
+>
+  <div class="modal__panel">
+    <div class="mhead">
+      <div>
+        <p class="eyebrow" style="margin-bottom: 0.25rem;">{PROFILE.locationLabel}</p>
+        <h2 id="contactModalTitle">Let's build something data-driven.</h2>
+      </div>
+      <button type="button" class="x-btn" id="contactClose" aria-label="Close contact dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <form
+      id="contactForm"
+      class="mform"
+      data-email={LINKS.email}
+      data-provider={LINKS.formProvider}
+      data-endpoint={LINKS.formEndpoint}
+      data-access-key={LINKS.web3formsAccessKey}
+    >
+      <div>
+        <span class="mform__lbl">Inquiry Focus</span>
+        <div class="mform__choices">
+          <label class="qc">
+            <input type="radio" name="focus" value="Data Analytics / Science Role" checked />
+            <span>Data Role</span>
+          </label>
+          <label class="qc">
+            <input type="radio" name="focus" value="Software / Full-Stack Role" />
+            <span>SWE Role</span>
+          </label>
+          <label class="qc">
+            <input type="radio" name="focus" value="AI / ML Collaboration" />
+            <span>AI &amp; ML Build</span>
+          </label>
+          <label class="qc">
+            <input type="radio" name="focus" value="General / Say Hello" />
+            <span>Say Hello</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="mform__row">
+        <div>
+          <label class="mform__lbl" for="contactName">Your Name</label>
+          <input id="contactName" name="name" type="text" required placeholder="Alex Rivera" />
+        </div>
+        <div>
+          <label class="mform__lbl" for="contactEmail">Your Email</label>
+          <input id="contactEmail" name="email" type="email" required placeholder="alex@company.com" />
+        </div>
+      </div>
+
+      <div>
+        <label class="mform__lbl" for="contactMsg">Message</label>
+        <textarea
+          id="contactMsg"
+          name="message"
+          rows="4"
+          required
+          placeholder="Tell me about the role, dataset, or project..."
+        ></textarea>
+      </div>
+
+      <div class="mform__actions">
+        <button type="submit" class="pill pill--dark pill--arrow magnetic" id="contactSubmitBtn">
+          <span class="pill__in">
+            <span>Send message</span>
+            <span class="pill__badge" aria-hidden="true">
+              <svg class="pill__arrow pill__arrow--out" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg class="pill__arrow pill__arrow--in" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" id="copyEmailBtn" class="mchip" data-email={LINKS.email}>
+          <span>Copy {LINKS.email}</span>
+        </button>
+      </div>
+
+      <p class="mform__status" id="contactStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="mform__quick">
+      <span style="color: rgba(var(--fg-rgb), 0.6);">Direct links</span>
+      <div class="mform__links">
+        <a class="mchip" href={`mailto:${LINKS.email}`}>mailto: ↗</a>
+        <a class="mchip" href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="mchip" href={LINKS.dsaTracker} target="_blank" rel="noopener noreferrer">DSA Tracker ↗</a>
+        {
+          LINKS.linkedin && (
+            <a class="mchip" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          )
+        }
+        {
+          LINKS.resumeUrl && (
+            <a class="mchip" href={LINKS.resumeUrl} target="_blank" rel="noopener noreferrer">Resume ↗</a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</div>

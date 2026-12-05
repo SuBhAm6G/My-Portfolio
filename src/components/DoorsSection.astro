@@ -1,0 +1,120 @@
+---
+import { DOORS, DOORS_SECTION } from '../data/doors';
+
+const firstDoor = DOORS[0];
+---
+
+<section id="works" class="doors" aria-labelledby="doorsTitle">
+  <h2 id="doorsTitle" class="sr-only">{DOORS_SECTION.srTitle}</h2>
+
+  <div class="doors__wall">
+    <div class="shell">
+      <p class="paint">{DOORS_SECTION.wallHeadline}</p>
+
+      <div class="doors__row" id="doorsRow" style={`--door-cols: ${DOORS.length};`}>
+        {
+          DOORS.map((door, idx) => (
+            <div
+              class={`unit${idx === 0 ? ' on' : ''}${door.isSecret ? ' unit--secret' : ''}`}
+              style={`--i: ${idx}; --door: ${door.color}; --door-dk: ${door.colorDark};`}
+              data-door-id={door.id}
+              data-door-index={idx}
+              data-cursor={door.cursorText}
+            >
+              <button
+                type="button"
+                class="doorway"
+                aria-label={`${door.label} — open projects`}
+                data-open-door={door.id}
+              >
+                <span class="casing">
+                  <span class="room">
+                    <span class="door">
+                      <span class="door__flute" aria-hidden="true"></span>
+                      <span class="plate">{door.plateText}</span>
+                      <span class="handle" aria-hidden="true">
+                        <span class="handle__rose"></span>
+                        <span class="handle__lever"></span>
+                        <span class="handle__lock"></span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="doors__dots" id="doorsDots" aria-label="Door carousel pagination">
+        {
+          DOORS.map((door, idx) => (
+            <button
+              type="button"
+              class="doors__dot"
+              data-dot-index={idx}
+              aria-label={`Show ${door.label}`}
+              aria-current={idx === 0 ? 'true' : 'false'}
+            ></button>
+          ))
+        }
+      </div>
+      <p class="doors__mobile-hint">{DOORS_SECTION.mobileTapHint}</p>
+    </div>
+  </div>
+
+  <div class="doors__floor" aria-hidden="true"></div>
+
+  <div class="shell">
+    <div class="dinfo" id="doorInfo" data-active-door={firstDoor.id}>
+      <div>
+        <p class="dinfo__t" id="dinfoSubtitle">{firstDoor.subtitle}</p>
+        <h3 class="dinfo__h" id="dinfoTitle">{firstDoor.label}</h3>
+      </div>
+
+      <ul class="dinfo__p" id="dinfoList">
+        {
+          firstDoor.checklist.map((item, idx) => (
+            <li style={`--li: ${idx};`}>
+              <span class="dinfo__chk" aria-hidden="true">
+                <svg viewBox="0 0 12 12">
+                  <path d="M2.2 6.3 4.8 8.8 9.8 3.4" />
+                </svg>
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div>
+        <button
+          type="button"
+          class="pill pill--dark pill--arrow magnetic"
+          id="dinfoOpenBtn"
+          data-open-door={firstDoor.id}
+        >
+          <span class="pill__in">
+            <span id="dinfoBtnLabel">{firstDoor.ctaLabel}</span>
+            <span class="pill__badge" aria-hidden="true">
+              <svg class="pill__arrow pill__arrow--out" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg class="pill__arrow pill__arrow--in" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script
+    id="doors-meta-json"
+    type="application/json"
+    set:html={JSON.stringify(DOORS)}
+  ></script>
+
+  <div id="doorCursor" class="door-cursor" aria-hidden="true"></div>
+</section>

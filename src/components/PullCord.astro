@@ -1,0 +1,46 @@
+---
+---
+
+<div class="cord" id="cordWrap">
+  <svg class="cord__svg" viewBox="0 0 340 220" aria-hidden="true">
+    <path
+      id="cordPath"
+      class="cord__line"
+      d="M 278 0 Q 278 72 278 136"
+    />
+    <g id="cordBob" transform="translate(278, 144)">
+      <ellipse
+        cx="0"
+        cy="3"
+        rx="8"
+        ry="11"
+        fill="rgba(0, 0, 0, var(--cord-shadow, 0.2))"
+        opacity="0.35"
+      />
+      <defs>
+        <radialGradient id="cordGrad" cx="35%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#E5C89A" />
+          <stop offset="55%" stop-color="#A87447" />
+          <stop offset="100%" stop-color="#4A2E1B" />
+        </radialGradient>
+      </defs>
+      <path
+        d="M -6.5 -4 C -6.5 -10 6.5 -10 6.5 -4 C 7.5 4 5 11 0 11 C -5 11 -7.5 4 -6.5 -4 Z"
+        fill="url(#cordGrad)"
+        stroke="rgba(26,24,24,0.28)"
+        stroke-width="0.9"
+      />
+      <rect x="-3" y="-11" width="6" height="3.2" rx="1.5" fill="#C9A866" />
+    </g>
+  </svg>
+
+  <button
+    type="button"
+    id="cordHit"
+    class="cord__hit"
+    role="switch"
+    aria-checked="false"
+    aria-label="Pull cord to switch between light and dark mode"
+    title="Pull or click to toggle theme"
+  ></button>
+</div>
